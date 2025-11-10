@@ -1,0 +1,128 @@
+/* Paleta inspirada no PayPal/Wise: Fundo Escuro, Destaque em Azul/Dourado */
+
+:root {
+    --dark-background: #1a1a2e; /* Fundo Escuro (Requisito) */
+    --card-color: #2c394b; /* Cor do card ligeiramente mais clara que o fundo */
+    --highlight-color: #ffc300; /* Cor contrastante Dourada (Requisito) */
+    --text-color: #e4e4e4;
+    --placeholder-color: #a0a0a0;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fundo escuro e layout minimalista */
+.login-container {
+    min-height: 100vh;
+    background-color: var(--dark-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--card-color);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 15px 30px var(--shadow-color);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--text-color);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+p {
+    color: var(--placeholder-color);
+    margin-bottom: 30px;
+    font-size: 0.95em;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    color: var(--text-color);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background-color: #1a1a2e; /* Campo mais escuro */
+    border: 1px solid #444455;
+    border-radius: 6px;
+    color: var(--text-color);
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.input-group input::placeholder {
+    color: var(--placeholder-color);
+}
+
+.input-group input:focus {
+    border-color: var(--highlight-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 195, 0, 0.5);
+}
+
+/* Botão em cor contrastante (Requisito) */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--highlight-color);
+    color: #1a1a2e; /* Cor do texto no botão */
+    border: none;
+    border-radius: 6px;
+    font-size: 1.05em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #ffdb60; /* Efeito hover mais claro */
+    transform: translateY(-2px);
+}
+
+/* Link "Esqueci minha senha" (Requisito) */
+.forgot-password {
+    display: block;
+    margin-top: 25px;
+    color: var(--placeholder-color);
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.3s;
+}
+
+.forgot-password:hover {
+    color: var(--highlight-color);
+}
+
+/* Responsividade - Layout já está centralizado (Requisito) */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 20px;
+        box-shadow: none; /* Sombra removida em mobile para look mais limpo */
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+}

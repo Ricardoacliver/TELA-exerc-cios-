@@ -1,0 +1,368 @@
+/* Paleta inspirada em Wise/Revolut: cores suaves e tipografia leve */
+:root {
+    --sidebar-width: 250px;
+    --primary-color: #0077b6; /* Azul primário */
+    --secondary-color: #90e0ef; /* Azul claro suave */
+    --background-color: #f4f7f6; /* Fundo do painel */
+    --card-background: #ffffff;
+    --text-color: #2c3e50;
+    --income-color: #27ae60; /* Verde */
+    --expense-color: #e74c3c; /* Vermelho */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* Layout principal com Grid (Desktop: Sidebar + Main Content) */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr; /* 250px para sidebar, o resto para o conteúdo */
+    min-height: 100vh;
+}
+
+/* --- 1. Sidebar (Menu Lateral) --- */
+.sidebar {
+    background-color: var(--card-background);
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.logo i {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+.logo span {
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar li a i {
+    margin-right: 15px;
+    font-size: 1.1em;
+}
+
+.sidebar li:hover a, .sidebar li.active a {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+/* --- 2. Conteúdo Principal e Cabeçalho --- */
+.main-content {
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 30px;
+}
+
+.greeting {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.page-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.header-icons i {
+    font-size: 1.2em;
+    margin-left: 20px;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: color 0.2s;
+}
+
+.header-icons i:hover {
+    color: var(--primary-color);
+}
+
+/* Esconder o toggle do menu no desktop */
+.menu-toggle {
+    display: none;
+}
+
+/* --- 3. Cards de Saldo e Ações (Grid) --- */
+.summary-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Saldo ocupa 2 colunas, Ações 1 e 1 */
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.info-card {
+    background: var(--card-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Card Saldo */
+.balance-card {
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.balance-card .card-title {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.balance-display {
+    margin: 10px 0;
+}
+
+.balance-display .amount {
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+.balance-display .currency {
+    font-size: 1.2em;
+    margin-right: 5px;
+    opacity: 0.9;
+}
+
+.balance-card .subtitle {
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+/* Cards de Ação (Enviar/Receber) */
+.action-card {
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.action-card .icon {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.action-card h3 {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.action-card p {
+    font-size: 0.85em;
+    color: #6c757d;
+}
+
+/* --- 4. Transações Recentes --- */
+.recent-transactions h2 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.transaction-list {
+    background: var(--card-background);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Garante que as bordas do card envolvam a lista */
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-item:hover {
+    background-color: #f9f9f9;
+}
+
+.trans-detail {
+    display: flex;
+    align-items: center;
+}
+
+.trans-detail i {
+    font-size: 1.1em;
+    margin-right: 15px;
+    width: 30px; /* Alinhamento dos ícones */
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+}
+
+.expense .trans-detail i {
+    background-color: var(--expense-color);
+}
+
+.income .trans-detail i {
+    background-color: var(--income-color);
+}
+
+.trans-name {
+    font-weight: 500;
+}
+
+.trans-date {
+    font-size: 0.8em;
+    color: #6c757d;
+}
+
+.trans-amount {
+    font-weight: 600;
+}
+
+.expense .trans-amount {
+    color: var(--expense-color);
+}
+
+.income .trans-amount {
+    color: var(--income-color);
+}
+
+.view-all {
+    display: block;
+    margin-top: 20px;
+    text-align: right;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* --- Responsividade (Sidebar vira menu hamburguer no mobile) --- */
+@media (max-width: 1024px) {
+    /* Layout principal para mobile/tablet */
+    .dashboard-container {
+        grid-template-columns: 1fr; /* Conteúdo em coluna única */
+    }
+
+    /* Oculta o Sidebar por padrão */
+    .sidebar {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 1000;
+        width: var(--sidebar-width);
+        height: 100%;
+        /* Adicionar JS para togglar uma classe 'sidebar-open' ou algo assim */
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .header {
+        position: sticky;
+        top: 0;
+        background-color: var(--background-color);
+        z-index: 10;
+    }
+
+    /* Mostra o toggle do menu */
+    .menu-toggle {
+        display: inline-block;
+    }
+    
+    /* Layout dos cards (empilha em telas menores que 1024px) */
+    .summary-section {
+        grid-template-columns: 1fr; /* Uma coluna só */
+    }
+
+    .balance-card {
+        order: -1; /* Move o saldo para o topo */
+    }
+}
+
+/* Ajustes para telas muito pequenas */
+@media (max-width: 480px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .user-info {
+        margin-bottom: 15px;
+    }
+
+    .header-icons {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        /* Reorganiza ícones para mobile */
+    }
+
+    .header-icons i {
+        margin-left: 0;
+    }
+
+    .transaction-item {
+        padding: 15px 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .trans-detail {
+        margin-bottom: 5px;
+    }
+
+    .trans-amount {
+        align-self: flex-end; /* Alinha o valor à direita */
+    }
+}

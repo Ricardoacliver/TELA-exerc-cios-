@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Carteira Digital</title>
+    <link rel="stylesheet" href="style4.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <span>FinApp</span>
+            </div>
+            <ul>
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Painel</a></li>
+                <li><a href="#"><i class="fas fa-exchange-alt"></i> Transações</a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> Relatórios</a></li>
+                <li><a href="#"><i class="fas fa-user-circle"></i> Perfil</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Configurações</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            
+            <header class="header">
+                <div class="user-info">
+                    <p class="greeting">Olá, **Ronaldo Bernardo**</p>
+                    <h1 class="page-title">Painel Geral</h1>
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-bars menu-toggle"></i>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+            </header>
+            
+            <section class="summary-section">
+                <div class="info-card balance-card">
+                    <p class="card-title">Saldo Disponível</p>
+                    <div class="balance-display">
+                        <span class="currency">Kz</span>
+                        <span class="amount">185.000,50</span>
+                    </div>
+                    <p class="subtitle">Última atualização: Hoje</p>
+                </div>
+
+                <div class="info-card action-card send">
+                    <i class="fas fa-paper-plane icon"></i>
+                    <h3>Enviar Dinheiro</h3>
+                    <p>Transferências rápidas e seguras.</p>
+                </div>
+                
+                <div class="info-card action-card receive">
+                    <i class="fas fa-hand-holding-usd icon"></i>
+                    <h3>Receber Dinheiro</h3>
+                    <p>Compartilhe seu código QR ou link.</p>
+                </div>
+            </section>
+            
+            <section class="recent-transactions">
+                <h2>Transações Recentes</h2>
+                
+                <div class="transaction-list">
+                    <div class="transaction-item expense">
+                        <div class="trans-detail">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div>
+                                <p class="trans-name">Supermercado Kero</p>
+                                <span class="trans-date">25 Jul, 14:30</span>
+                            </div>
+                        </div>
+                        <p class="trans-amount">- Kz 12.500,00</p>
+                    </div>
+                    
+                    <div class="transaction-item income">
+                        <div class="trans-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div>
+                                <p class="trans-name">Salário - Empresa X</p>
+                                <span class="trans-date">24 Jul, 09:00</span>
+                            </div>
+                        </div>
+                        <p class="trans-amount">+ Kz 95.000,00</p>
+                    </div>
+                    
+                    <div class="transaction-item expense">
+                        <div class="trans-detail">
+                            <i class="fas fa-laptop-code"></i>
+                            <div>
+                                <p class="trans-name">Assinatura de Software</p>
+                                <span class="trans-date">23 Jul, 18:00</span>
+                            </div>
+                        </div>
+                        <p class="trans-amount">- Kz 4.999,00</p>
+                    </div>
+                </div>
+
+                <a href="#" class="view-all">Ver todas as transações &rarr;</a>
+            </section>
+
+        </main>
+    </div>
+        <script>
+                document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    const container = document.querySelector('.dashboard-container');
+
+    // Ocultar/Mostrar o sidebar ao clicar no ícone de menu
+    menuToggle.addEventListener('click', function() {
+        // Usa uma classe no container principal para controlar o estado da sidebar
+        container.classList.toggle('sidebar-open');
+    });
+});
+
+// Nota: Você precisará adicionar o CSS de 'sidebar-open' em style4.css (já incluído na resposta da Tela 4) para garantir que
+// a sidebar apareça quando o ícone for clicado no mobile.
+
+        </script>
+</body>
+    <script>
+            document.addEventListener('DOMContentLoaded', function() {
+    const filterDropdown = document.querySelector('.filter-dropdown');
+    const transactionItems = document.querySelectorAll('.transaction-item');
+
+    filterDropdown.addEventListener('change', function() {
+        const filterValue = this.value; // 'all', 'income', ou 'expense'
+
+        transactionItems.forEach(item => {
+            const isIncome = item.classList.contains('income');
+            const isExpense = item.classList.contains('expense');
+
+            if (filterValue === 'all') {
+                item.style.display = 'flex'; // Mostra todos
+            } else if (filterValue === 'income' && isIncome) {
+                item.style.display = 'flex'; // Mostra Entradas
+            } else if (filterValue === 'expense' && isExpense) {
+                item.style.display = 'flex'; // Mostra Saídas
+            } else {
+                item.style.display = 'none'; // Esconde
+            }
+        });
+    });
+});
+
+    </script>
+</html>
+    

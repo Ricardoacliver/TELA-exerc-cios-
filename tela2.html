@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escolha de Perfil - Carteira Digital</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="choice-container">
+        <h1>Escolha seu Tipo de Conta</h1>
+        <p class="subtitle">Selecione o perfil que melhor se adequa às suas necessidades.</p>
+        
+        <div class="card-wrapper">
+            
+            <div class="choice-card common-user">
+                <i class="fas fa-user icon"></i>
+                <h3>Usuário Comum</h3>
+                <p>Ideal para transações diárias, pagamentos e controle de gastos pessoais.</p>
+                <a href="#" class="btn-select">Selecionar</a>
+            </div>
+            
+            <div class="choice-card admin-user">
+                <i class="fas fa-user-shield icon"></i>
+                <h3>Administrador</h3>
+                <p>Acesso total a relatórios, gerenciamento de equipe e configurações avançadas.</p>
+                <a href="#" class="btn-select">Selecionar</a>
+            </div>
+            
+        </div>
+    </div>
+        <script>
+                document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.choice-card');
+
+    cards.forEach(card => {
+        card.addEventListener('click', function() {
+            // 1. Remove a classe 'selected' de todos os cards
+            cards.forEach(c => c.classList.remove('selected'));
+
+            // 2. Adiciona a classe 'selected' ao card clicado
+            this.classList.add('selected');
+
+            const perfil = this.querySelector('h3').textContent;
+            console.log(`Perfil ${perfil} selecionado.`);
+
+            // Opcional: Redirecionar após a seleção
+            // window.location.href = (perfil.includes('Comum') ? 'dashboard_comum.html' : 'dashboard_admin.html');
+        });
+    });
+});
+
+// Nota: Você precisará adicionar um CSS simples para a classe .selected em style2.css, como:
+/*
+.choice-card.selected {
+    border-color: #007bff; // Cor de destaque
+    box-shadow: 0 0 0 5px rgba(0, 123, 255, 0.5);
+}
+*/
+
+        </script>
+</body>
+</html>
+    

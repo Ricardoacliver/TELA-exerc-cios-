@@ -1,0 +1,183 @@
+/* Paleta: Cores para Entrada (verde) e Saída (vermelho) destacadas */
+:root {
+    --background-color: #f8f9fa; /* Fundo claro */
+    --card-background: #ffffff;
+    --text-color: #343a40;
+    --income-color: #28a745; /* Verde para entradas (Requisito) */
+    --expense-color: #dc3545; /* Vermelho para saídas (Requisito) */
+    --primary-color: #007bff;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.transactions-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #6c757d;
+}
+
+/* Filtros */
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.filter-dropdown, .date-filter {
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+/* Card da Lista de Transações */
+.transactions-list-card {
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--shadow-light);
+    overflow: hidden;
+}
+
+/* Item de Transação (Design tipo lista moderna com ícones) */
+.transaction-item {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Ícone da Transação */
+.icon-box {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    color: white;
+    flex-shrink: 0; /* Impede que o ícone encolha */
+    margin-right: 15px;
+}
+
+/* Cores diferentes para Entrada (verde) e Saída (vermelho) (Requisito) */
+.income .icon-box {
+    background-color: var(--income-color);
+}
+
+.expense .icon-box {
+    background-color: var(--expense-color);
+}
+
+/* Detalhes */
+.details {
+    flex-grow: 1;
+}
+
+.name {
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.date {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+/* Valor (Entrada/Saída) */
+.value {
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-left: auto; /* Empurra o valor para a direita */
+    width: 150px;
+    text-align: right;
+}
+
+.income .value {
+    color: var(--income-color);
+}
+
+.expense .value {
+    color: var(--expense-color);
+}
+
+/* Opção "Ver mais detalhes" (Requisito) */
+.view-details {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9em;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+}
+
+.view-details:hover {
+    opacity: 0.8;
+}
+
+/* Responsividade (Requisito) */
+@media (max-width: 768px) {
+    .transactions-container {
+        margin: 20px auto;
+    }
+
+    .transaction-item {
+        /* Empilha os itens (detalhes, valor, link) */
+        flex-wrap: wrap; 
+        padding: 15px;
+    }
+
+    .details {
+        margin-right: 10px;
+    }
+
+    .value {
+        width: auto;
+        text-align: left;
+        order: 3; /* Move o valor para baixo dos detalhes */
+        margin-top: 10px;
+        margin-left: 0;
+    }
+    
+    .view-details {
+        order: 4; /* Move o link para o fim */
+        margin-left: auto;
+        align-self: flex-end;
+    }
+}

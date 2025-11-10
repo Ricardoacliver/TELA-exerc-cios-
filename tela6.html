@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Usuário - Carteira Digital</title>
+    <link rel="stylesheet" href="style6.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="profile-container">
+        
+        <div class="profile-card">
+            
+            <div class="profile-header">
+                <div class="profile-picture">
+                    <i class="fas fa-user-circle"></i> 
+                </div>
+                <h2>Ronaldo Bernardo</h2>
+                <p class="account-type">Tipo de Conta: **Usuário Comum**</p>
+            </div>
+            
+            <div class="profile-details">
+                <h3>Informações Pessoais</h3>
+                
+                <div class="detail-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="info">
+                        <p class="label">Email</p>
+                        <p class="value">ronaldo.bernardo@exemplo.com</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-phone"></i>
+                    <div class="info">
+                        <p class="label">Telefone</p>
+                        <p class="value">(+244) 999 999 999</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fas fa-id-card"></i>
+                    <div class="info">
+                        <p class="label">Nº de Contribuinte</p>
+                        <p class="value">123456789XA</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-edit-profile">
+                <i class="fas fa-edit"></i> Editar Perfil
+            </button>
+            
+        </div>
+        
+    </div>
+        <script>
+                document.addEventListener('DOMContentLoaded', function() {
+    const editButton = document.querySelector('.btn-edit-profile');
+    const details = document.querySelectorAll('.detail-item .value');
+
+    editButton.addEventListener('click', function() {
+        const isEditing = this.textContent.includes('Guardar');
+
+        if (!isEditing) {
+            // Entrar em Modo de Edição
+            details.forEach(detail => {
+                const currentValue = detail.textContent;
+                // Transforma o texto em um campo de input
+                detail.innerHTML = `<input type="text" class="edit-input" value="${currentValue}" />`;
+            });
+            this.innerHTML = '<i class="fas fa-save"></i> Guardar Alterações';
+            this.classList.add('saving');
+            alert('Modo de Edição Ativado: Você pode agora alterar os campos.');
+            
+        } else {
+            // Sair do Modo de Edição e salvar (simulado)
+            details.forEach(detail => {
+                const input = detail.querySelector('.edit-input');
+                if (input) {
+                    detail.textContent = input.value;
+                }
+            });
+            this.innerHTML = '<i class="fas fa-edit"></i> Editar Perfil';
+            this.classList.remove('saving');
+            alert('Alterações salvas com sucesso!');
+        }
+    });
+});
+
+// Nota: Para estilizar o campo de input de edição, você precisará adicionar CSS para a classe .edit-input no style6.css.
+
+        </script>
+</body>
+</html>
+    
